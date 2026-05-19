@@ -45,6 +45,17 @@ function App() {
 
   const activeProvider = PROVIDER_CONFIG[provider].label;
 
+  const handleExportComponents = () => {
+    const exportData = JSON.stringify(components, null, 2);
+    const blob = new Blob([exportData], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'components.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="app">
       <header className="app-header">

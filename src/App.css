@@ -652,6 +652,20 @@
   line-height: 1.65;
 }
 
+.btn-export {
+  background: var(--success);
+  border-color: var(--success);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-export:hover {
+  opacity: 0.9;
+}
+
 @media (max-width: 1080px) {
   .app {
     padding: 18px;
