@@ -748,6 +748,26 @@
     width: 100%;
   }
 
+.streaming-code-preview {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-muted);
+  margin: 0;
+  padding: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .streaming-code-preview {
+    color: #a0aec0;
+  }
+}
+
   .prompt-form {
     grid-template-columns: 1fr;
   }
