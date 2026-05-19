@@ -50,6 +50,15 @@ bun run dev
 - `docs`: 문서 변경
 - `style`: 코드 스타일 변경
 - `refactor`: 코드 리팩토링
+- `test`: 테스트 추가 또는 수정
+- `chore`: 기타 변경사항 (의존성 업데이트 등)
+
+### 예시
+```
+feat(auth): 로그인 기능 추가
+fix(button): 버튼 클릭 이벤트 버그 수정
+docs(readme): 설치 방법 문서 추가
+```
 
 ## 주요 기능
 
