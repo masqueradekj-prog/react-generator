@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import type { GeneratedComponent, Provider } from '../types';
 
 interface UseComponentGeneratorReturn {
@@ -8,12 +8,33 @@ interface UseComponentGeneratorReturn {
   generate: (prompt: string, apiKey: string | undefined, provider: Provider) => Promise<void>;
   removeComponent: (id: string) => void;
   clearAll: () => void;
+  importComponents: (incoming: GeneratedComponent[]) => void;
+}
+
+const STORAGE_KEY = 'rcg-components';
+
+function loadFromStorage(): GeneratedComponent[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return parsed.map((c: GeneratedComponent & { createdAt: string }) => ({
+      ...c,
+      createdAt: new Date(c.createdAt),
+    }));
+  } catch {
+    return [];
+  }
 }
 
 export function useComponentGenerator(): UseComponentGeneratorReturn {
-  const [components, setComponents] = useState<GeneratedComponent[]>([]);
+  const [components, setComponents] = useState<GeneratedComponent[]>(loadFromStorage);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(components));
+  }, [components]);
 
   const generate = useCallback(async (prompt: string, apiKey: string | undefined, provider: Provider) => {
     setIsLoading(true);
@@ -56,5 +77,13 @@ export function useComponentGenerator(): UseComponentGeneratorReturn {
     setComponents([]);
   }, []);
 
-  return { components, isLoading, error, generate, removeComponent, clearAll };
+  const importComponents = useCallback((incoming: GeneratedComponent[]) => {
+    setComponents((prev) => {
+      const existingIds = new Set(prev.map((c) => c.id));
+      const deduped = incoming.filter((c) => !existingIds.has(c.id));
+      return [...deduped, ...prev];
+    });
+  }, []);
+
+  return { components, isLoading, error, generate, removeComponent, clearAll, importComponents };
 }
