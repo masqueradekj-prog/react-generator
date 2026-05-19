@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { PromptInput } from './components/PromptInput';
 import { ComponentCard } from './components/ComponentCard';
 import { useComponentGenerator } from './hooks/useComponentGenerator';
-import type { Provider } from './types';
+import type { Provider, GeneratedComponent } from './types';
 import './App.css';
 
 const PROVIDER_CONFIG = {
@@ -18,7 +18,7 @@ function App() {
     anthropic: false,
     google: false,
   });
-  const { components, isLoading, error, generate, removeComponent, clearAll } =
+  const { components, isLoading, error, generate, removeComponent, clearAll, importComponents } =
     useComponentGenerator();
 
   useEffect(() => {
@@ -60,9 +60,13 @@ function App() {
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
-        const imported = JSON.parse(e.target?.result as string);
-        console.log('Imported components:', imported);
-      } catch (err) {
+        const raw = JSON.parse(e.target?.result as string);
+        const incoming = raw.map((c: GeneratedComponent & { createdAt: string }) => ({
+          ...c,
+          createdAt: new Date(c.createdAt),
+        }));
+        importComponents(incoming);
+      } catch {
         alert('파일 형식이 올바르지 않습니다');
       }
     };
