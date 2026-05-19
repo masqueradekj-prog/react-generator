@@ -596,6 +596,38 @@
   font-weight: 750;
 }
 
+.viewport-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.viewport-btn {
+  height: 30px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 650;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.viewport-btn:hover {
+  background: var(--surface-muted);
+  color: var(--text);
+}
+
+.viewport-btn--active {
+  background: var(--primary-soft);
+  border-color: #bfdbfe;
+  color: var(--primary);
+}
+
 .preview-content {
   padding: 18px;
   background: #ffffff;
