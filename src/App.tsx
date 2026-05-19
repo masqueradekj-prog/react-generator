@@ -56,6 +56,19 @@ function App() {
     URL.revokeObjectURL(url);
   };
 
+  const handleImportComponents = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const imported = JSON.parse(e.target?.result as string);
+        console.log('Imported components:', imported);
+      } catch (err) {
+        alert('파일 형식이 올바르지 않습니다');
+      }
+    };
+    reader.readAsText(file);
+  };
+
   return (
     <div className="app">
       <header className="app-header">

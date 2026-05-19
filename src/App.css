@@ -666,6 +666,20 @@
   opacity: 0.9;
 }
 
+.btn-import {
+  background: var(--info);
+  border-color: var(--info);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-import:hover {
+  opacity: 0.9;
+}
+
 @media (max-width: 1080px) {
   .app {
     padding: 18px;
