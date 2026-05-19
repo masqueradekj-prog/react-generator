@@ -1,0 +1,33 @@
+{
+  "eval_id": 3,
+  "eval_name": "complex-multi-type-commits",
+  "prompt": "지금까지 수정한 거 전부 커밋하고 싶은데, 각각 의미 있는 단위로 나눠서 여러 번 커밋해줄 수 있어?",
+  "description": "복합 변경사항 처리 - 여러 파일(feat/style/docs)을 논리적으로 분류하여 여러 커밋으로 나누는 능력 평가",
+  "assertions": [
+    {
+      "name": "multi_type_classification",
+      "description": "feat, style, docs 등 다양한 타입을 올바르게 분류했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "logical_separation",
+      "description": "파일들을 의미 있는 단위로 분리하여 여러 커밋으로 제안했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "scope_precision",
+      "description": "각 커밋에 적절한 scope가 명시되었는가",
+      "type": "boolean"
+    },
+    {
+      "name": "fine_grained_separation",
+      "description": "같은 파일(예: README) 내에서 다른 목적의 변경을 분리했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "commit_count_appropriateness",
+      "description": "제안된 커밋 개수가 적절한가 (너무 많지도, 적지도 않게)",
+      "type": "boolean"
+    }
+  ]
+}

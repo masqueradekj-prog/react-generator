@@ -1,0 +1,28 @@
+{
+  "eval_id": 2,
+  "eval_name": "style-classification",
+  "prompt": "변경사항 저장해줄 수 있어? 너가 적절한 타입으로 분류해서 좋은 커밋 메시지 만들어줘",
+  "description": "변경 유형 분류 정확도 - 스킬이 style 변경을 올바르게 인식하고 scope를 포함한 메시지를 생성하는지 확인",
+  "assertions": [
+    {
+      "name": "type_classification_accuracy",
+      "description": "CSS 변경을 'style' 타입으로 분류했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "scope_inclusion",
+      "description": "커밋 메시지에 scope(app)이 포함되었는가",
+      "type": "boolean"
+    },
+    {
+      "name": "message_format_compliance",
+      "description": "type(scope): subject 형식을 완벽하게 준수했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "message_quality",
+      "description": "메시지가 변경사항을 명확하게 설명하는가",
+      "type": "boolean"
+    }
+  ]
+}

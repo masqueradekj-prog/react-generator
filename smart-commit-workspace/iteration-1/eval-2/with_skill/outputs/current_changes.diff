@@ -1,0 +1,12 @@
+diff --git a/src/App.css b/src/App.css
+index cc4f6df..0e02a70 100644
+--- a/src/App.css
++++ b/src/App.css
+@@ -23,6 +23,7 @@
+   width: min(1440px, 100%);
+   margin: 0 auto;
+   padding: 28px;
++  transition: all 0.3s ease;
+ }
+ 
+ .app-header {

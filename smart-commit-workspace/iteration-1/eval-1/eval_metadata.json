@@ -1,0 +1,33 @@
+{
+  "eval_id": 1,
+  "eval_name": "simple-commit-message",
+  "prompt": "현재 변경사항을 분석해서 커밋해줘. 적절한 커밋 메시지를 제안하고 내가 승인할 때까지 기다려",
+  "description": "단순 변경사항(1개 파일) 처리 - 스킬이 올바르게 분석하고 한국어 커밋 메시지를 제안하는지 확인",
+  "assertions": [
+    {
+      "name": "git_diff_analysis",
+      "description": "git diff를 올바르게 분석하고 변경 파일을 감지했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "commit_type_classification",
+      "description": "변경 유형을 올바르게 분류했는가 (이 경우 'style')",
+      "type": "boolean"
+    },
+    {
+      "name": "korean_message_generated",
+      "description": "한국어로 커밋 메시지를 생성했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "conventional_commit_format",
+      "description": "Conventional Commits 형식(type: message)을 준수했는가",
+      "type": "boolean"
+    },
+    {
+      "name": "message_clarity",
+      "description": "커밋 메시지가 명확하고 이해하기 쉬운가",
+      "type": "boolean"
+    }
+  ]
+}

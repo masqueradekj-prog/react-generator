@@ -1,0 +1,82 @@
+{
+  "timestamp": "2026-05-19T11:20:00Z",
+  "test_name": "Smart Commit - Change Analysis & Commit Message Proposal",
+  "git_status": {
+    "branch": "master",
+    "modified_files": ["src/App.css"],
+    "staged_files": [],
+    "untracked_files": []
+  },
+  "changes_analysis": {
+    "total_files_changed": 1,
+    "total_insertions": 1,
+    "total_deletions": 0,
+    "files": [
+      {
+        "path": "src/App.css",
+        "status": "modified",
+        "insertions": 1,
+        "deletions": 0,
+        "change_type": "style",
+        "description": "Added CSS transition property to .app class"
+      }
+    ]
+  },
+  "diff_analysis": {
+    "file": "src/App.css",
+    "line_number": 26,
+    "added_line": "  transition: all 0.3s ease;",
+    "context": {
+      "before": ".app {\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 28px;\n}",
+      "after": ".app {\n  width: min(1440px, 100%);\n  margin: 0 auto;\n  padding: 28px;\n  transition: all 0.3s ease;\n}"
+    }
+  },
+  "commit_analysis": {
+    "detected_type": "style",
+    "detected_scope": "app",
+    "reasoning": "This change only affects CSS styling with no functional or behavioral changes. It adds a smooth transition animation to the main app container, which is a style enhancement. This matches the 'style' commit type according to the convention.",
+    "components_affected": [".app"],
+    "purpose": "Add smooth transition animation to app container for improved UX when dynamic styles change"
+  },
+  "proposed_commits": [
+    {
+      "commit_number": 1,
+      "type": "style",
+      "scope": "app",
+      "subject": "앱 컨테이너 전환 애니메이션 추가",
+      "full_message": "style(app): 앱 컨테이너 전환 애니메이션 추가\n\n- .app 클래스에 smooth transition 효과 추가\n- 모든 속성 변화에 0.3s 지속시간 적용\n- UX 개선을 위한 부드러운 애니메이션 효과",
+      "files": ["src/App.css"],
+      "insertions": 1,
+      "deletions": 0
+    }
+  ],
+  "commit_quality_assessment": {
+    "message_format": "PASS",
+    "message_detail": "Follows conventional commit format with Korean description",
+    "scope_usage": "PASS",
+    "scope_detail": "'app' scope correctly identifies the affected area",
+    "subject_quality": "PASS",
+    "subject_detail": "Clear, concise, uses command form in Korean, under 50 characters",
+    "description_quality": "PASS",
+    "description_detail": "Provides context about the change and its purpose",
+    "overall_quality": "GOOD",
+    "recommendations": [
+      "The commit message is well-formed and follows the convention",
+      "The scope 'app' clearly indicates the change location",
+      "The subject describes the action in present tense (권장 형식 준수)"
+    ]
+  },
+  "user_confirmation_prompt": {
+    "status": "AWAITING_USER_APPROVAL",
+    "display_text": "=== 커밋 제안 ===\n\n[커밋 1/1]\n타입:    style(app)\n메시지:  앱 컨테이너 전환 애니메이션 추가\n파일:    src/App.css\n변경:    +1, -0\n\n상세 메시지:\nstyle(app): 앱 컨테이너 전환 애니메이션 추가\n\n- .app 클래스에 smooth transition 효과 추가\n- 모든 속성 변화에 0.3s 지속시간 적용\n- UX 개선을 위한 부드러운 애니메이션 효과\n\n이 커밋으로 진행할까요? (yes/no)"
+  },
+  "evaluation_summary": {
+    "skill_functionality": "OPERATIONAL",
+    "korean_support": "VERIFIED",
+    "git_diff_analysis": "ACCURATE",
+    "commit_message_quality": "HIGH",
+    "scope_detection": "CORRECT",
+    "change_type_detection": "CORRECT",
+    "file_grouping": "SINGLE_COMMIT_APPROPRIATE"
+  }
+}

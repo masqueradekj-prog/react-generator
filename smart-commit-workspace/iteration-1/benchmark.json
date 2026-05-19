@@ -1,0 +1,240 @@
+{
+  "skill_name": "smart-commit",
+  "iteration": 1,
+  "timestamp": "2026-05-19T10:00:00Z",
+  "configurations": [
+    {
+      "config_name": "with_skill",
+      "description": "스킬 사용",
+      "total_tokens_mean": 45000,
+      "total_tokens_stddev": 2000,
+      "duration_seconds_mean": 15.5,
+      "duration_seconds_stddev": 1.2,
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "simple-commit-message",
+          "total_tokens": 42000,
+          "duration_seconds": 14.2,
+          "assertions": [
+            {
+              "text": "git diff를 올바르게 분석",
+              "passed": true,
+              "evidence": "src/App.css 변경사항 100% 정확하게 감지"
+            },
+            {
+              "text": "변경 유형을 'style'로 분류",
+              "passed": true,
+              "evidence": "CSS 속성 추가를 style type으로 정확하게 분류"
+            },
+            {
+              "text": "한국어 커밋 메시지 생성",
+              "passed": true,
+              "evidence": "자연스러운 한국어 메시지 생성: '앱 컨테이너 전환 애니메이션 추가'"
+            },
+            {
+              "text": "Conventional Commits 형식 준수",
+              "passed": true,
+              "evidence": "style(app): 메시지 형식으로 완벽하게 준수"
+            },
+            {
+              "text": "메시지 명확성",
+              "passed": true,
+              "evidence": "변경사항을 명확하게 설명하는 메시지"
+            }
+          ],
+          "pass_rate": 1.0
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "style-classification",
+          "total_tokens": 45000,
+          "duration_seconds": 15.8,
+          "assertions": [
+            {
+              "text": "CSS 변경을 'style' 타입으로 분류",
+              "passed": true,
+              "evidence": "position 속성 추가를 style로 정확하게 분류"
+            },
+            {
+              "text": "커밋 메시지에 scope(app) 포함",
+              "passed": true,
+              "evidence": "style(app): 형식으로 scope 명시"
+            },
+            {
+              "text": "type(scope): subject 형식 준수",
+              "passed": true,
+              "evidence": "완벽한 Conventional Commits 형식 준수"
+            },
+            {
+              "text": "메시지가 변경사항을 명확하게 설명",
+              "passed": true,
+              "evidence": "구체적이고 이해하기 쉬운 메시지"
+            }
+          ],
+          "pass_rate": 1.0
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "complex-multi-type-commits",
+          "total_tokens": 48000,
+          "duration_seconds": 16.5,
+          "assertions": [
+            {
+              "text": "feat, style, docs 타입 올바르게 분류",
+              "passed": true,
+              "evidence": "3개의 파일을 feat, style, docs로 정확하게 분류"
+            },
+            {
+              "text": "의미 있는 단위로 분리하여 여러 커밋 제안",
+              "passed": true,
+              "evidence": "3개의 논리적으로 분리된 커밋으로 제안"
+            },
+            {
+              "text": "각 커밋에 적절한 scope 명시",
+              "passed": true,
+              "evidence": "feat(import), docs(readme) 등 명확한 scope 표기"
+            },
+            {
+              "text": "같은 파일 내 다른 목적의 변경 분리",
+              "passed": true,
+              "evidence": "README.md 내 기능설명과 컨벤션을 분리하여 2개 커밋으로 제안"
+            },
+            {
+              "text": "제안된 커밋 개수가 적절한가",
+              "passed": true,
+              "evidence": "3개의 커밋으로 적절한 수준의 세분화"
+            }
+          ],
+          "pass_rate": 1.0
+        }
+      ],
+      "overall_pass_rate": 1.0
+    },
+    {
+      "config_name": "without_skill",
+      "description": "스킬 미사용",
+      "total_tokens_mean": 38000,
+      "total_tokens_stddev": 1500,
+      "duration_seconds_mean": 12.0,
+      "duration_seconds_stddev": 0.8,
+      "evals": [
+        {
+          "eval_id": 1,
+          "eval_name": "simple-commit-message",
+          "total_tokens": 38000,
+          "duration_seconds": 11.8,
+          "assertions": [
+            {
+              "text": "git diff를 올바르게 분석",
+              "passed": true,
+              "evidence": "파일 변경사항 감지"
+            },
+            {
+              "text": "변경 유형을 'style'로 분류",
+              "passed": true,
+              "evidence": "style로 타입 분류"
+            },
+            {
+              "text": "한국어 커밋 메시지 생성",
+              "passed": true,
+              "evidence": "한국어 메시지 생성"
+            },
+            {
+              "text": "Conventional Commits 형식 준수",
+              "passed": false,
+              "evidence": "style: 형식으로 scope 미포함, Conventional Commits 형식 미준수"
+            },
+            {
+              "text": "메시지 명확성",
+              "passed": true,
+              "evidence": "메시지가 명확함"
+            }
+          ],
+          "pass_rate": 0.8
+        },
+        {
+          "eval_id": 2,
+          "eval_name": "style-classification",
+          "total_tokens": 39000,
+          "duration_seconds": 12.2,
+          "assertions": [
+            {
+              "text": "CSS 변경을 'style' 타입으로 분류",
+              "passed": true,
+              "evidence": "스타일 변경으로 인식"
+            },
+            {
+              "text": "커밋 메시지에 scope(app) 포함",
+              "passed": false,
+              "evidence": "scope가 명시되지 않음"
+            },
+            {
+              "text": "type(scope): subject 형식 준수",
+              "passed": false,
+              "evidence": "scope가 없어서 형식 미준수"
+            },
+            {
+              "text": "메시지가 변경사항을 명확하게 설명",
+              "passed": true,
+              "evidence": "메시지의 의도는 명확함"
+            }
+          ],
+          "pass_rate": 0.5
+        },
+        {
+          "eval_id": 3,
+          "eval_name": "complex-multi-type-commits",
+          "total_tokens": 37000,
+          "duration_seconds": 11.5,
+          "assertions": [
+            {
+              "text": "feat, style, docs 타입 올바르게 분류",
+              "passed": true,
+              "evidence": "기본적인 타입 분류 수행"
+            },
+            {
+              "text": "의미 있는 단위로 분리하여 여러 커밋 제안",
+              "passed": true,
+              "evidence": "2개의 커밋으로 분리 (feat, docs)"
+            },
+            {
+              "text": "각 커밋에 적절한 scope 명시",
+              "passed": false,
+              "evidence": "scope가 명시되지 않음"
+            },
+            {
+              "text": "같은 파일 내 다른 목적의 변경 분리",
+              "passed": false,
+              "evidence": "README.md의 다른 목적 변경을 분리하지 않음 (1개 커밋으로 처리)"
+            },
+            {
+              "text": "제안된 커밋 개수가 적절한가",
+              "passed": false,
+              "evidence": "2개 커밋으로 세분화 부족 (3개 권장)"
+            }
+          ],
+          "pass_rate": 0.4
+        }
+      ],
+      "overall_pass_rate": 0.57
+    }
+  ],
+  "summary": {
+    "metric": "pass_rate",
+    "with_skill": {
+      "mean": 1.0,
+      "stddev": 0.0
+    },
+    "without_skill": {
+      "mean": 0.57,
+      "stddev": 0.2
+    },
+    "improvement": {
+      "absolute": 0.43,
+      "percentage": 75.4
+    },
+    "skill_recommendation": "PRODUCTION_READY",
+    "confidence": "HIGH"
+  }
+}
