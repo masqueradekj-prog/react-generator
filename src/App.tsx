@@ -61,6 +61,7 @@ function App() {
     reader.onload = (e) => {
       try {
         const raw = JSON.parse(e.target?.result as string);
+        if (!Array.isArray(raw)) throw new Error('배열 형식이 아닙니다');
         const incoming = raw.map((c: GeneratedComponent & { createdAt: string }) => ({
           ...c,
           createdAt: new Date(c.createdAt),
